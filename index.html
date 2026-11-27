@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="100 flashcards con repetición espaciada, esquema de inducción génica y línea de tiempo del desarrollo renal.">
+  <title>MiIA · Estudio del Riñón 🫀</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="eyebrow">MiIA · tu compañera de estudio</div>
+          <h1>Desarrollo renal &amp; inducción génica</h1>
+          <p class="subtitle">100 tarjetas · repetición espaciada · esquema · línea de tiempo</p>
+        </div>
+      </div>
+      <div class="top-stats">
+        <div class="top-stat"><span id="topStreak">0</span><small>días seguidos</small></div>
+        <div class="top-stat"><span id="topMastered">0</span><small>dominadas</small></div>
+        <div class="top-stat"><span id="topDue">0</span><small>para hoy</small></div>
+      </div>
+    </header>
+
+    <nav class="tabs" aria-label="Secciones">
+      <button class="tab active" data-tab="cards">🃏 Flashcards</button>
+      <button class="tab" data-tab="esquema">🧬 Esquema génico</button>
+      <button class="tab" data-tab="linea">⏳ Línea de tiempo</button>
+      <button class="tab" data-tab="pasos">🪜 Paso a paso</button>
+      <button class="tab" data-tab="visual">🖼️ Con imágenes</button>
+      <button class="tab" data-tab="tecnicas">🧠 Técnicas</button>
+      <button class="tab" data-tab="ruta">🗺️ Ruta de estudio</button>
+    </nav>
+
+    <main>
+      <!-- ================= FLASHCARDS ================= -->
+      <section class="panel active" id="cards">
+        <div class="dashboard">
+          <div class="stat"><span class="stat-num" id="statTotal">100</span><span class="stat-label">tarjetas totales</span></div>
+          <div class="stat"><span class="stat-num" id="statSeen">0</span><span class="stat-label">ya vistas</span></div>
+          <div class="stat"><span class="stat-num" id="statMastered">0</span><span class="stat-label">dominadas 🏆</span></div>
+          <div class="stat"><span class="stat-num" id="statDue">0</span><span class="stat-label">vencidas hoy</span></div>
+          <div class="stat wide">
+            <div class="stat-label">Progreso de dominio</div>
+            <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+            <div class="progress-caption" id="progressCaption">0 de 100</div>
+          </div>
+        </div>
+
+        <div class="toolbar">
+          <div class="toolbar-group">
+            <span class="toolbar-label">Modo de estudio</span>
+            <div class="segmented" id="modeButtons">
+              <button class="seg active" data-mode="espaciado">Espaciado</button>
+              <button class="seg" data-mode="intercalado">Intercalado</button>
+              <button class="seg" data-mode="test">Mini-test</button>
+              <button class="seg" data-mode="explorar">Explorar</button>
+            </div>
+          </div>
+          <div class="pomodoro" id="pomodoro">
+            <div class="pomo-time" id="pomoTime">25:00</div>
+            <div class="pomo-label" id="pomoLabel">Enfoque · 25 min</div>
+            <div class="pomo-actions">
+              <button id="pomoToggle" class="mini-btn">▶ Iniciar</button>
+              <button id="pomoReset" class="mini-btn ghost">↺</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="topic-filter" id="topicFilter" aria-label="Filtrar por tema"></div>
+
+        <div class="session-bar">
+          <div>
+            <strong id="sessionMode">Repetición espaciada</strong>
+            <span class="muted" id="sessionCount">· 0 tarjetas en esta sesión</span>
+          </div>
+          <div class="session-progress"><div id="sessionFill"></div></div>
+          <button class="text-btn" id="shuffleBtn">🔀 Reordenar</button>
+        </div>
+
+        <div class="card-stage">
+          <article class="flashcard" id="flashcard" tabindex="0">
+            <div class="card-top">
+              <span class="topic-badge" id="cardTopic">Generalidades</span>
+              <span class="card-id" id="cardId">#001 / 100</span>
+            </div>
+            <div class="card-body">
+              <div class="card-question" id="cardQuestion">Pulsa «Empezar» para activar tu memoria…</div>
+              <button class="reveal-btn" id="revealBtn">Ver respuesta <span>espacio</span></button>
+              <div class="card-answer" id="cardAnswer" hidden>
+                <div class="answer-label">Respuesta</div>
+                <p id="answerText"></p>
+                <div class="answer-meta" id="answerMeta"></div>
+              </div>
+            </div>
+            <div class="card-bottom">
+              <button class="hint-btn" id="hintBtn">💡 Pista</button>
+              <span class="hint-text" id="hintText"></span>
+            </div>
+          </article>
+
+          <div class="test-options" id="testOptions" hidden></div>
+        </div>
+
+        <div class="grade-row" id="gradeRow">
+          <button class="grade g0" data-grade="0"><b>1</b><span>Otra vez</span><small>&lt; 1 min</small></button>
+          <button class="grade g1" data-grade="1"><b>2</b><span>Difícil</span><small id="g1Label">1 día</small></button>
+          <button class="grade g2" data-grade="2"><b>3</b><span>Bien</span><small id="g2Label">1 día</small></button>
+          <button class="grade g3" data-grade="3"><b>4</b><span>Fácil</span><small id="g3Label">4 días</small></button>
+        </div>
+
+        <div class="nav-row">
+          <button class="secondary-btn" id="prevBtn">← Anterior</button>
+          <button class="primary-btn" id="nextBtn">Empezar sesión →</button>
+        </div>
+
+        <p class="keyboard-help">
+          <kbd>Espacio</kbd> revisa la respuesta · <kbd>1</kbd>–<kbd>4</kbd> calificas · <kbd>→</kbd> siguiente ·
+          <kbd>H</kbd> pista. Primero intenta responder en voz alta: eso es recuperación activa.
+        </p>
+
+        <div class="session-summary" id="sessionSummary" hidden>
+          <h3>✅ Sesión terminada</h3>
+          <p id="summaryText"></p>
+          <div class="summary-actions">
+            <button class="primary-btn" id="repeatMissed">Repasar fallos</button>
+            <button class="secondary-btn" id="newSession">Nueva sesión</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= ESQUEMA ================= -->
+      <section class="panel" id="esquema">
+        <div class="section-head">
+          <div>
+            <h2>Esquema de inducción génica del riñón</h2>
+            <p class="muted">Un diálogo entre el <strong>blastema metanéfrico</strong> y el <strong>brote ureteral</strong>. Toca cada recuadro para ver qué pasa.</p>
+          </div>
+          <span class="chip">Doble codificación: imagen + palabras</span>
+        </div>
+
+        <div class="scheme" id="scheme">
+          <div class="scheme-col">
+            <button class="node node-main" data-node="wt1">
+              <span class="node-icon">✦</span>
+              <span class="node-title">WT-1</span>
+              <span class="node-sub">Maestro regulator</span>
+            </button>
+            <div class="arrow-down">↓ regula</div>
+            <button class="node" data-node="blastema">
+              <span class="node-icon">◉</span>
+              <span class="node-title">Blastema metanéfrico</span>
+              <span class="node-sub">Mesénquima competente</span>
+            </button>
+          </div>
+
+          <div class="scheme-arrow">GDNF · HGF/HNF <span>→</span><small>RET · MET</small></div>
+
+          <div class="scheme-col">
+            <button class="node" data-node="brote">
+              <span class="node-icon">↗</span>
+              <span class="node-title">Brote ureteral</span>
+              <span class="node-sub">Epitelio del conducto de Wolff</span>
+            </button>
+            <div class="arrow-down">↓ crece y se ramifica</div>
+            <button class="node" data-node="excretora">
+              <span class="node-icon">◇</span>
+              <span class="node-title">Porción excretora</span>
+              <span class="node-sub">Túbulos colectores · cálices · pelvis · uréter</span>
+            </button>
+          </div>
+
+          <div class="scheme-arrow back">FGF2 · BMP-7 · WNT-11 <span>←</span><small>vuelta al blastema</small></div>
+
+          <div class="scheme-col">
+            <button class="node" data-node="mesenquima">
+              <span class="node-icon">↻</span>
+              <span class="node-title">Proliferación + anti-apoptosis</span>
+              <span class="node-sub">WT-1 se mantiene</span>
+            </button>
+            <div class="arrow-down">↓ mesénquima → epitelio</div>
+            <button class="node" data-node="nefrona">
+              <span class="node-icon">✺</span>
+              <span class="node-title">Nefronas</span>
+              <span class="node-sub">Wnt-4 · Pax-2</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="scheme-detail" id="schemeDetail">
+          <span class="detail-tag">Pulsa un recuadro</span>
+          <h3>¿Por dónde empiezo?</h3>
+          <p>El orden es: <strong>WT-1 → GDNF/HGF → RET/MET → brote ureteral → FGF2/BMP7/WNT11 → blastema → Wnt4/Pax2 → nefrona</strong>. El truco para recordarlo: <em>el blastema llama al brote y el brote le devuelve la señal</em>.</p>
+        </div>
+
+        <div class="notice">
+          <strong>📌 Ojo con el nombre:</strong> el PDF de desarrollo habla de <em>HGF</em> (factor de crecimiento de hepatocitos) y el PDF de inducción escribe <em>HNF</em>, ambos con receptor <em>MET</em>. En tus tarjetas aparecen como <strong>HGF/HNF</strong> para que no te fallen en el examen.
+        </div>
+      </section>
+
+      <!-- ================= LÍNEA DE TIEMPO ================= -->
+      <section class="panel" id="linea">
+        <div class="section-head">
+          <div>
+            <h2>Línea de tiempo del desarrollo urinario</h2>
+            <p class="muted">De la 4ª semana al inicio de la función renal. Toca un hito para ver sus datos clave.</p>
+          </div>
+          <span class="chip">Cronología = andamiaje mental</span>
+        </div>
+
+        <div class="timeline">
+          <button class="event" data-event="s4">
+            <span class="week">4ª semana</span>
+            <h3>Pronefros</h3>
+            <p>Mesodermo intermedio cervical → nefrotomos → conductos néfricos primarios. Inicia y termina en la 4ª semana.</p>
+          </button>
+          <button class="event" data-event="s4b">
+            <span class="week">4ª semana en adelante</span>
+            <h3>Mesonefros</h3>
+            <p>Túbulos mesonéfricos funcionales y conducto de Wolff. Inducido por WT-1. Filtran plasma, reabsorben Na, no concentran orina.</p>
+          </button>
+          <button class="event" data-event="s5">
+            <span class="week">5ª semana</span>
+            <h3>Brote ureteral</h3>
+            <p>El brote del conducto mesonéfrico crece sobre el mesénquima, se divide dicotómicamente y forma la porción excretora.</p>
+          </button>
+          <button class="event" data-event="s7">
+            <span class="week">7ª semana</span>
+            <h3>Cloaca → vejiga</h3>
+            <p>El tabique urorectal separa seno urogenital y conducto anorrectal. La porción dilatada del seno da la vejiga; el alantoides, el uraco.</p>
+          </button>
+          <button class="event" data-event="s8">
+            <span class="week">8ª semana</span>
+            <h3>Uretra y genitales externos</h3>
+            <p>Varón: uretra prostática y membranosa. Mujer: uretra completa. Se reconocen los esbozos externos.</p>
+          </button>
+          <button class="event" data-event="s13">
+            <span class="week">13ª semana</span>
+            <h3>¡La nefrona funciona!</h3>
+            <p>La nefrona metanéfrica inicia su función. La orina va al líquido amniótico, el embrión la deglute y la recicla.</p>
+          </button>
+        </div>
+        <div class="timeline-detail" id="timelineDetail">
+          <strong>Pista para memorizar:</strong> 4 = pronefros, 5 = brote ureteral, 7 = vejiga, 13 = nefrona activa. El mesonefros vive entre la 4ª y la 5ª, y prepara el terreno.
+        </div>
+      </section>
+
+      <!-- ================= PASO A PASO ================= -->
+      <section class="panel" id="pasos">
+        <div class="section-head">
+          <div>
+            <h2>Formación del aparato urinario, paso a paso</h2>
+            <p class="muted">13 pasos desde el mesodermo hasta la nefrona que empieza a orinar. Ve a tu ritmo: cada paso se explica y se conecta con sus tarjetas.</p>
+          </div>
+          <span class="chip">13 pasos · 7 hitos temporales</span>
+        </div>
+
+        <div class="stepper">
+          <div class="step-top">
+            <span class="step-counter" id="stepCounter">Paso 1 de 13</span>
+            <span class="step-week" id="stepWeek">Mesodermo intermedio</span>
+          </div>
+          <div class="step-track"><div class="step-track-fill" id="stepTrackFill"></div></div>
+
+          <article class="step-card" id="stepCard">
+            <div class="step-number" id="stepNumber">1</div>
+            <div class="step-main">
+              <h3 id="stepTitle"></h3>
+              <p id="stepBody"></p>
+              <div class="step-keys" id="stepKeys"></div>
+              <div class="step-actions">
+                <span class="step-actions-label">Tarjetas de este paso:</span>
+                <div class="step-cards" id="stepCards"></div>
+                <button class="text-btn" id="stepScheme">🧬 Ver esquema génico</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="step-dots" id="stepDots"></div>
+          <div class="step-nav">
+            <button class="secondary-btn" id="stepPrev">← Paso anterior</button>
+            <button class="primary-btn" id="stepNext">Paso siguiente →</button>
+          </div>
+
+          <div class="notice">💡 <strong>Truco para no perderte:</strong> son dos campos que se llaman. El <strong>blastema</strong> llama al <strong>brote ureteral</strong> con GDNF y HGF/HNF; el brote le devuelve la señal con FGF2, BMP‑7 y WNT‑11. Del brote sale la <em>porción excretora</em>; del blastema salen las <em>nefronas</em>.</div>
+        </div>
+      </section>
+
+      <!-- ================= CON IMÁGENES ================= -->
+      <section class="panel" id="visual">
+        <div class="section-head">
+          <div>
+            <h2>Formación urinaria en imágenes</h2>
+            <p class="muted">13 esquemas dibujados con el contenido de tus PDFs. Toca cualquier imagen para ampliarla. Debajo, la explicación en palabras.</p>
+          </div>
+          <span class="chip">Esquemas vectoriales · sin fotos externas</span>
+        </div>
+        <div class="visual-note">🎨 <strong>No busqué fotos:</strong> usé dibujos esquemáticos hechos a medida, porque así cada línea corresponde exactamente a lo que dice tu material. Si algo no está en los PDFs, no lo dibujé.</div>
+        <div class="visual-grid" id="visualGrid"></div>
+      </section>
+
+      <div class="visual-modal" id="visualModal" hidden>
+        <div class="visual-modal-box">
+          <button class="visual-close" id="visualClose" aria-label="Cerrar">✕</button>
+          <div id="visualModalBody"></div>
+        </div>
+      </div>
+
+      <!-- ================= TÉCNICAS ================= -->
+      <section class="panel" id="tecnicas">
+        <div class="section-head">
+          <div>
+            <h2>Técnicas de aprendizaje que usa esta web</h2>
+            <p class="muted">No es magia: son mecanismos respaldados por la neurociencia cognitiva del aprendizaje.</p>
+          </div>
+        </div>
+        <div class="technique-grid">
+          <article class="tech"><span>01</span><h3>Recuperación activa</h3><p>Intentas responder antes de ver la solución. El esfuerzo de recordar fortalece la huella más que releer.</p><b>→ Botón «Ver respuesta» y mini-test.</b></article>
+          <article class="tech"><span>02</span><h3>Repetición espaciada</h3><p>Repasas justo cuando la curva del olvido empieza a caer. Los intervalos crecen si aciertas.</p><b>→ Algoritmo tipo SM-2 guardado en tu navegador.</b></article>
+          <article class="tech"><span>03</span><h3>Intercalado</h3><p>Mezclar temas mejora la discriminación. No es lo mismo conocer GDNF que distinguirlo de FGF-2.</p><b>→ Modo «Intercalado» y mini-test.</b></article>
+          <article class="tech"><span>04</span><h3>Desired difficulties</h3><p>Un poco de dificultad (dificultad deseable) hace el recuerdo más durable. La pista llega solo si la pides.</p><b>→ Pista bajo demanda y calificación honesta.</b></article>
+          <article class="tech"><span>05</span><h3>Feedback inmediato</h3><p>Corrección al momento + explicación, para evitar fijar errores.</p><b>→ Respuesta, fuente y nota al girar la tarjeta.</b></article>
+          <article class="tech"><span>06</span><h3>Doble codificación</h3><p>Las palabras y el esquema visual activan vías complementarias.</p><b>→ Esquema génico y línea de tiempo.</b></article>
+          <article class="tech"><span>07</span><h3>Agrupamiento</h3><p>100 tarjetas agobian; 7 bloques pequeños no. El cerebro agrupa para ampliar memoria de trabajo.</p><b>→ Filtros por tema y ruta de 7 días.</b></article>
+          <article class="tech"><span>08</span><h3>Consolidación y pausas</h3><p>El sueño y las pausas consolidan. El repaso al día siguiente pesa más que una maratón.</p><b>→ Pomodoro y repasos programados.</b></article>
+        </div>
+        <div class="notice">💡 <strong>Cómo usarla bien:</strong> lee la pregunta, responde en voz alta, gira, califica con honestidad y repite las fallidas al final. Mejor 20 minutos bien hechos que dos horas de lectura pasiva.</div>
+      </section>
+
+      <!-- ================= RUTA ================= -->
+      <section class="panel" id="ruta">
+        <div class="section-head">
+          <div>
+            <h2>Tu ruta de 7 días</h2>
+            <p class="muted">Tú marcas el ritmo. Marca cada día al terminarlo; el progreso se guarda solo.</p>
+          </div>
+          <button class="text-btn" id="resetPlan"> Reiniciar ruta</button>
+        </div>
+        <div class="plan" id="plan"></div>
+        <div class="notice">📅 Día 7ideal: repasa las tarjetas vencidas, duerme bien y haz un mini-test final de 20 preguntas. La consolidación ocurre durante el sueño.</div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Contenido basado en <em>Desarrollo Sist Urinario · histoconrodri 2025</em> e <em>Inducción Génica del Riñón · 2025</em>. Hecho con cariño para estudiar, no para sustituir tus apuntes.</p>
+      <p class="muted">Progreso guardado en este navegador · <button class="link-btn" id="exportBtn">Exportar progreso</button> · <button class="link-btn" id="importBtn">Importar</button></p>
+    </footer>
+  </div>
+
+  <script src="flashcards.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
