@@ -1,0 +1,130 @@
+/* 100 flashcards extraídas y sintetizadas de los dos PDFs:
+   A = Desarrollo Sist Urinario (histoconrodri 2025)
+   B = Inducción Génica del Riñón (2025)
+   AB = aparece en ambos. */
+
+const FLASHCARDS = [
+  // ---------- GENERALIDADES (1-10) ----------
+  { id: 1, topic: "generalidades", q: "¿Qué órganos se enumeran al inicio del esquema del sistema urinario?", a: "Riñón, uréter y vejiga. La uretra aparece más adelante, en el desarrollo de la vejiga.", src: "A" },
+  { id: 2, topic: "generalidades", q: "¿De qué tejido embrionario se forma el sistema urinario?", a: "Del mesodermo intermedio, también llamado gononefrotomo.", src: "A" },
+  { id: 3, topic: "generalidades", q: "¿Cuántos sistemas renales consecutivos se forman y cuáles son?", a: "Tres, en orden cronológico: pronefros, mesonefros y metanefros.", src: "A" },
+  { id: 4, topic: "generalidades", q: "¿Cómo se disponen los tres sistemas renales a lo largo del eje cráneo-caudal?", a: "Parte craneal: pronefros. Parte media: mesonefros. Parte caudal: metanefros.", src: "A" },
+  { id: 5, topic: "generalidades", q: "¿Qué estructuras se atribuyen al nefrotomo en el esquema de generalidades?", a: "La nefrona y la cápsula de Bowman: túbulo contorneado proximal, asa de Henle y túbulo contorneado distal.", src: "A" },
+  { id: 6, topic: "generalidades", q: "Según el esquema inicial, ¿qué deriva del conjunto blastema metanéfrico + brote ureteral del conducto de Wolff?", a: "Túbulo colector, conducto colector, cálices mayores y menores, pelvis renal y uréteres.", src: "A" },
+  { id: 7, topic: "generalidades", q: "Más adelante, el material precisa mejor la división: ¿qué deriva del mesénquima metanéfrico y qué del brote ureteral?", a: "Del mesénquima metanéfrico derivan las nefronas; del brote del conducto mesonéfrico de Wolff deriva la porción excretora.", src: "A" },
+  { id: 8, topic: "generalidades", q: "¿Cuáles son las partes de la nefrona que aparecen en el esquema?", a: "Glomérulo, cápsula de Bowman, túbulo contorneado proximal, asa de Henle y túbulo contorneado distal. En metanefros se añade el túbulo conector.", src: "A" },
+  { id: 9, topic: "generalidades", q: "¿Qué segmentos se nombran dentro del asa de Henle?", a: "Rama descendente delgada, rama ascendente delgada, túbulo recto proximal y túbulo recto distal.", src: "A" },
+  { id: 10, topic: "generalidades", q: "¿Qué estructura recoge la orina desde los cálices menores hacia el uréter?", a: "Los cálices mayores y la pelvis renal; la pelvis continúa con el uréter.", src: "A" },
+
+  // ---------- PRONEFROS (11-18) ----------
+  { id: 11, topic: "pronefros", q: "¿Cuándo inicia su desarrollo el pronefros?", a: "A principios de la 4ª semana, a partir del mesodermo intermedio cervical.", src: "A" },
+  { id: 12, topic: "pronefros", q: "¿Cuándo termina el pronefros?", a: "En la 4ª semana: inicia y termina en la 4ª semana.", src: "A" },
+  { id: 13, topic: "pronefros", q: "¿Qué son los nefrotomos?", a: "Cúmulos celulares que se forman cuando el mesodermo intermedio se divide.", src: "A" },
+  { id: 14, topic: "pronefros", q: "¿Qué ocurre con los cúmulos celulares del pronefros?", a: "Se ahuecan y forman los conductos néfricos primarios, también llamados pronefricos.", src: "A" },
+  { id: 15, topic: "pronefros", q: "¿Cómo se denominan los túbulos del pronefros?", a: "Túbulos néfricos primarios o túbulos pronefricos.", src: "A" },
+  { id: 16, topic: "pronefros", q: "¿Qué aspecto tiene el pronefros cuando aparece el mesonefros temprano?", a: "Un pronefros rudimentario en proceso de degeneración.", src: "A" },
+  { id: 17, topic: "pronefros", q: "¿Qué región del mesodermo intermedio origina el pronefros?", a: "La región cervical, que es la porción craneal.", src: "A" },
+  { id: 18, topic: "pronefros", q: "¿Qué intentan hacer todos los sistemas renales, incluido el pronefros?", a: "Formar túbulos que filtren la orina.", src: "A" },
+
+  // ---------- MESONEFROS (19-30) ----------
+  { id: 19, topic: "mesonefros", q: "¿Qué conducto origina el mesonefros?", a: "El conducto mesonéfrico de Wolff, junto con los túbulos mesonéfricos.", src: "A" },
+  { id: 20, topic: "mesonefros", q: "¿Qué gen induce al mesonefros?", a: "El gen WT-1.", src: "A" },
+  { id: 21, topic: "mesonefros", q: "¿Cómo es la segmentación del mesonefros?", a: "La parte cefálica se segmenta y la parte caudal es maciza.", src: "A" },
+  { id: 22, topic: "mesonefros", q: "¿En qué parte del tubo nefrogénico se sitúan los túbulos mesonéfricos?", a: "En la parte media del tubo nefrogénico.", src: "A" },
+  { id: 23, topic: "mesonefros", q: "¿Qué sucede en el extremo medial de los túbulos mesonéfricos?", a: "Se ensanchan alrededor de los glomérulos renales.", src: "A" },
+  { id: 24, topic: "mesonefros", q: "¿Dónde desemboca el extremo lateral de los túbulos mesonéfricos?", a: "En el conducto mesonéfrico de Wolff.", src: "A" },
+  { id: 25, topic: "mesonefros", q: "¿Son funcionales los túbulos mesonéfricos? ¿Qué hacen exactamente?", a: "Sí: filtran el plasma, reabsorben Na y otras moléculas, pero no concentran orina.", src: "A" },
+  { id: 26, topic: "mesonefros", q: "¿Dónde desemboca el conducto mesonéfrico de Wolff?", a: "En la pared lateral del seno urogenital.", src: "A" },
+  { id: 27, topic: "mesonefros", q: "¿Qué estructura se observa en la cresta urogenital junto a la aorta y el mesenterio dorsal?", a: "El cordón nefrógeno (o conducto nefrógeno).", src: "A" },
+  { id: 28, topic: "mesonefros", q: "¿Qué vasos se relacionan con el glomérulo mesonéfrico?", a: "Vasos glomerulares aferentes y eferentes, con plexo capilar y relación con la vena cardinal posterior.", src: "A" },
+  { id: 29, topic: "mesonefros", q: "¿Qué cápsula envuelve el glomérulo mesonéfrico?", a: "La cápsula glomerular, equivalente a la cápsula de Bowman.", src: "A" },
+  { id: 30, topic: "mesonefros", q: "¿Qué primordio aparece cerca del mesonefros en los esquemas?", a: "El primordio de la gónada, que será testículo u ovario.", src: "A" },
+
+  // ---------- METANEFROS (31-46) ----------
+  { id: 31, topic: "metanefros", q: "¿Qué riñón origina el metanefros?", a: "El riñón definitivo.", src: "A" },
+  { id: 32, topic: "metanefros", q: "¿Por qué los riñones son retroperitoneales?", a: "Porque crecen por detrás del epitelio celómico.", src: "A" },
+  { id: 33, topic: "metanefros", q: "¿Qué deriva del mesénquima metanéfrico?", a: "Las nefronas.", src: "A" },
+  { id: 34, topic: "metanefros", q: "¿Qué deriva del brote del conducto mesonéfrico de Wolff?", a: "La porción excretora del riñón.", src: "A" },
+  { id: 35, topic: "metanefros", q: "¿En qué semana el brote del conducto mesonéfrico crece sobre el mesénquima metanéfrico?", a: "En la 5ª semana.", src: "A" },
+  { id: 36, topic: "metanefros", q: "¿Cómo se divide el brote ureteral?", a: "Dicotómicamente.", src: "A" },
+  { id: 37, topic: "metanefros", q: "¿Qué estructuras genera la división dicotómica del brote ureteral?", a: "Túbulos colectores, cálices menores, cálices mayores, pelvis renal y uréteres.", src: "A" },
+  { id: 38, topic: "metanefros", q: "¿Qué es la blastema metanéfrica?", a: "El mesénquima metanéfrico condensado alrededor de los brotes ureterales.", src: "A" },
+  { id: 39, topic: "metanefros", q: "¿Qué se forma en la blastema y después coalesce?", a: "Vesículas metanéfricas, que coalescen para formar los túbulos renales de la nefrona.", src: "A" },
+  { id: 40, topic: "metanefros", q: "¿Qué partes de la nefrona se forman a partir de las vesículas?", a: "Cápsula de Bowman, túbulo contorneado proximal, asa de Henle, túbulo contorneado distal y túbulo conector.", src: "A" },
+  { id: 41, topic: "metanefros", q: "¿Cuándo inicia su función la nefrona metanéfrica?", a: "En la semana 13.", src: "A" },
+  { id: 42, topic: "metanefros", q: "¿Qué ocurre con la orina cuando la nefrona empieza a funcionar en la semana 13?", a: "Se vierte en el líquido amniótico, que el embrión deglute y recicla.", src: "A" },
+  { id: 43, topic: "metanefros", q: "¿Cómo se denomina el divertículo del conducto mesonéfrico que origina el brote ureteral?", a: "Divertículo metanéfrico o yema uretral.", src: "A" },
+  { id: 44, topic: "metanefros", q: "¿Qué elementos aparecen etiquetados en la formación de la nefrona metanéfrica?", a: "Caperuza, vesícula renal, túbulo colector y túbulo renal.", src: "A" },
+  { id: 45, topic: "metanefros", q: "¿Cómo se conectan el túbulo renal y el túbulo colector?", a: "El túbulo renal de la nefrona desemboca en el túbulo colector, que deriva del brote ureteral.", src: "A" },
+  { id: 46, topic: "metanefros", q: "¿Qué muestra la lámina B sobre nuevos túbulos colectores?", a: "La ramificación continua de túbulos colectores a medida que se incorporan nuevas nefronas.", src: "A" },
+
+  // ---------- VEJIGA Y CLOACA (47-58) ----------
+  { id: 47, topic: "vejiga", q: "¿En qué semana se describe la división de la cloaca?", a: "En la 7ª semana.", src: "A" },
+  { id: 48, topic: "vejiga", q: "¿En qué dos partes se divide la cloaca?", a: "En seno urogenital y conducto recto anal, también llamado conducto anorrectal.", src: "A" },
+  { id: 49, topic: "vejiga", q: "¿Qué es el tabique urorectal?", a: "Una proliferación del mesodermo que inicia la división de la cloaca.", src: "A" },
+  { id: 50, topic: "vejiga", q: "¿En qué dos membranas divide el tabique urorectal la membrana cloacal?", a: "En membrana urogenital y membrana anal.", src: "A" },
+  { id: 51, topic: "vejiga", q: "¿Qué porción del seno urogenital origina la vejiga?", a: "La porción dilatada, es decir la porción vesicouretral del seno urogenital.", src: "A" },
+  { id: 52, topic: "vejiga", q: "¿Qué tres partes se describen en el seno urogenital?", a: "Parte vesical, parte pélvica y parte fálica.", src: "A" },
+  { id: 53, topic: "vejiga", q: "¿Qué estructura adulta deriva del alantoides?", a: "El uraco.", src: "A" },
+  { id: 54, topic: "vejiga", q: "En el varón, ¿qué uretras se forman desde la porción caudal del seno urogenital?", a: "Uretra prostática y uretra membranosa.", src: "A" },
+  { id: 55, topic: "vejiga", q: "En la mujer, ¿qué se forma desde la porción caudal del seno urogenital?", a: "La uretra completa.", src: "A" },
+  { id: 56, topic: "vejiga", q: "¿Qué conducto aparece relacionado con el mesonefros en los esquemas de vejiga de la 7ª semana?", a: "El conducto mesonéfrico, es decir el conducto de Wolff.", src: "A" },
+  { id: 57, topic: "vejiga", q: "¿Qué estructura externa se identifica en los esquemas de 7ª semana junto a la membrana cloacal?", a: "El tubérculo genital, que dará lugar a los genitales externos.", src: "A" },
+  { id: 58, topic: "vejiga", q: "¿Qué estructuras se muestran en los esquemas de la 8ª semana?", a: "En la mujer: ovario, trompa uterina, útero, vagina y clítoris. En el varón: testículo, conducto deferente, pene y uretra esponjosa, además de uraco y vejiga.", src: "A" },
+
+  // ---------- GENES Y FACTORES (59-82) ----------
+  { id: 59, topic: "genes", q: "¿Qué es WT-1?", a: "Supresor del tumor de Wilm: un factor de transcripción expresado en el mesénquima o blastema metanéfrico.", src: "AB" },
+  { id: 60, topic: "genes", q: "¿Qué hace WT-1 en el blastema metanéfrico?", a: "Hace competente al tejido y regula la secreción de sus diferentes proteínas inductoras.", src: "AB" },
+  { id: 61, topic: "genes", q: "¿Desde qué período WT-1 regula la transformación de mesénquima a epitelio?", a: "Desde el período mesonéfrico.", src: "A" },
+  { id: 62, topic: "genes", q: "¿Qué genes o factores regula WT-1 en el blastema?", a: "GDNF y HGF/HNF. El PDF de desarrollo dice HGF; el PDF de inducción lo llama HNF: son la misma señal en este esquema.", src: "AB" },
+  { id: 63, topic: "genes", q: "¿Qué significa GDNF?", a: "Factor neurotrófico derivado de la glia.", src: "AB" },
+  { id: 64, topic: "genes", q: "¿Quién secreta GDNF y bajo qué regulación?", a: "Las células mesenquimáticas del blastema, reguladas por WT-1.", src: "AB" },
+  { id: 65, topic: "genes", q: "¿Cuál es la acción inductiva de GDNF?", a: "Es la señal para el brote ureteral: produce crecimiento y ramificación de los túbulos.", src: "AB" },
+  { id: 66, topic: "genes", q: "¿Cuál es el receptor de GDNF y dónde está?", a: "RET, un receptor de membrana en las células epiteliales del brote ureteral.", src: "AB" },
+  { id: 67, topic: "genes", q: "¿Qué es HGF/HNF?", a: "Factor de crecimiento de hepatocitos: otra señal inductiva del blastema. Aparece como HGF en un PDF y como HNF en el otro.", src: "AB" },
+  { id: 68, topic: "genes", q: "¿Quién produce HGF/HNF y cómo se regula su secreción?", a: "El mesénquima del blastema metanéfrico; su secreción está regulada por WT-1.", src: "AB" },
+  { id: 69, topic: "genes", q: "¿Cuál es el receptor de HGF/HNF?", a: "MET, receptor de membrana epitelial situado en las células del brote ureteral.", src: "AB" },
+  { id: 70, topic: "genes", q: "¿Qué es FGF-2?", a: "Factor de crecimiento fibroblástico.", src: "AB" },
+  { id: 71, topic: "genes", q: "¿Quién secreta FGF-2 y en respuesta a qué señales?", a: "Las células epiteliales del brote ureteral, en respuesta a GDNF y HGF/HNF.", src: "AB" },
+  { id: 72, topic: "genes", q: "Primera acción de FGF-2 sobre el mesénquima metanéfrico:", a: "Provoca la proliferación del mesénquima.", src: "A" },
+  { id: 73, topic: "genes", q: "Segunda acción de FGF-2 sobre el mesénquima:", a: "Bloquea su apoptosis.", src: "A" },
+  { id: 74, topic: "genes", q: "Tercera acción de FGF-2 sobre el mesénquima:", a: "Mantiene la producción o presencia de WT-1 en el blastema.", src: "A" },
+  { id: 75, topic: "genes", q: "Cuarta acción de FGF-2 sobre el mesénquima:", a: "Permite que el blastema comience a diferenciarse en células epiteliales neoformadas: el esbozo de los primeros túbulos renales o nefronas.", src: "A" },
+  { id: 76, topic: "genes", q: "¿Qué es BMP-7?", a: "Factor morfogénico del hueso.", src: "AB" },
+  { id: 77, topic: "genes", q: "¿De dónde procede BMP-7 y sobre qué células actúa?", a: "De las células del túbulo o brote ureteral ya inducido; actúa sobre el blastema metanéfrico.", src: "AB" },
+  { id: 78, topic: "genes", q: "¿Qué efecto produce BMP-7 en el blastema?", a: "Proliferación y estímulo para diferenciarse a células epiteliales neoformadas.", src: "B" },
+  { id: 79, topic: "genes", q: "¿Qué es WNT-11 y quién lo produce?", a: "Una señal producida por las células del túbulo ureteral después de ser inducidas por GDNF y HNF.", src: "AB" },
+  { id: 80, topic: "genes", q: "¿Qué efecto tiene WNT-11 sobre el blastema?", a: "Estimula la proliferación y la diferenciación hacia células epiteliales neoformadas, formando el esbozo de las primeras nefronas.", src: "B" },
+  { id: 81, topic: "genes", q: "¿Qué es Wnt-4 y quién la secreta?", a: "Una señal inductiva secuencial secretada por las células mesenquimáticas del blastema.", src: "AB" },
+  { id: 82, topic: "genes", q: "¿Qué función cumple Wnt-4 en la formación de la nefrona?", a: "Regula la conversión de mesénquima en epitelio neoformado y la formación de los túbulos renales.", src: "AB" },
+
+  // ---------- INDUCCIÓN GÉNICA / SECUENCIA (83-100) ----------
+  { id: 83, topic: "induccion", q: "¿Cuál es el primer paso de la inducción génica renal?", a: "WT-1 se expresa en el blastema metanéfrico y lo vuelve Competente para inducir y responder.", src: "AB" },
+  { id: 84, topic: "induccion", q: "¿Qué señales viajan del blastema al brote ureteral?", a: "GDNF y HGF/HNF.", src: "AB" },
+  { id: 85, topic: "induccion", q: "¿Qué receptores del brote ureteral reciben GDNF y HGF/HNF?", a: "RET recibe GDNF y MET recibe HGF/HNF.", src: "AB" },
+  { id: 86, topic: "induccion", q: "¿Qué respuesta da el brote ureteral cuando GDNF y HNF actúan sobre él?", a: "Crecimiento y ramificación de sus túbulos.", src: "B" },
+  { id: 87, topic: "induccion", q: "¿Qué parte del riñón se construye gracias a la ramificación del brote ureteral?", a: "La porción excretora: túbulos colectores, cálices, pelvis renal y uréteres.", src: "A" },
+  { id: 88, topic: "induccion", q: "¿Qué señales vuelven desde el túbulo inducido hacia el blastema?", a: "WNT-11, FGF2 y BMP-7.", src: "B" },
+  { id: 89, topic: "induccion", q: "¿Qué efecto integrado producen WNT-11, FGF2 y BMP-7 en el blastema?", a: "Proliferación y diferenciación del blastema a células epiteliales neoformadas: el esbozo de las primeras nefronas.", src: "AB" },
+  { id: 90, topic: "induccion", q: "¿Qué genes expresan las células epiteliales de las nefronas ya formadas?", a: "Wnt-4 y Pax-2.", src: "AB" },
+  { id: 91, topic: "induccion", q: "¿Qué hacen Wnt-4 y Pax-2 en las nefronas?", a: "Regulan la formación de las nefronas; Wnt-4 además regula la conversión mesénquima-epitelio.", src: "AB" },
+  { id: 92, topic: "induccion", q: "¿Por qué se dice que esta inducción es secuencial?", a: "Porque cada señal activa la siguiente: WT-1 → GDNF/HGF → RET/MET → brote → FGF2/BMP7/WNT11 → blastema → Wnt4/Pax2 → nefrona.", src: "AB" },
+  { id: 93, topic: "induccion", q: "¿Dónde está el bucle de retroalimentación en la inducción renal?", a: "El blastema induce al brote ureteral mediante GDNF/HGF, y el brote ya inducido vuelve a estimular al blastema mediante FGF2, BMP-7 y WNT-11.", src: "AB" },
+  { id: 94, topic: "induccion", q: "Razonamiento: si el blastema no expresara WT-1, ¿qué fallaría primero?", a: "El blastema no sería competente: no regularía bien GDNF/HGF y no podría inducir el crecimiento y ramificación del brote ureteral.", src: "AB" },
+  { id: 95, topic: "induccion", q: "Razonamiento: si RET no estuviera disponible en el brote ureteral, ¿qué señal dejaría de actuar?", a: "GDNF, porque RET es su receptor de membrana.", src: "AB" },
+  { id: 96, topic: "induccion", q: "Razonamiento: si MET no estuviera disponible, ¿qué señal dejaría de actuar?", a: "HGF/HNF, porque MET es su receptor de membrana.", src: "AB" },
+  { id: 97, topic: "induccion", q: "¿Qué señal procedente del brote ureteral mantiene presente WT-1 en el blastema?", a: "FGF-2.", src: "A" },
+  { id: 98, topic: "induccion", q: "¿Qué proceso patológico evita FGF-2 en el mesénquima metanéfrico?", a: "La apoptosis (muerte celular programada).", src: "A" },
+  { id: 99, topic: "induccion", q: "¿Qué estructura aparece cuando el mesénquima metanéfrico se convierte en epitelio neoformado?", a: "El esbozo de los primeros túbulos renales, es decir las primeras nefronas.", src: "AB" },
+  { id: 100, topic: "induccion", q: "Diferencia clave entre las señales de 'ida' y las de 'vuelta':", a: "Ida: blastema → brote (GDNF/HGF, ramificación del brote). Vuelta: brote → blastema (FGF2/BMP7/WNT11, proliferación y diferenciación a nefronas).", src: "AB" }
+];
+
+const TOPICS = {
+  generalidades: { label: "Generalidades", color: "#38bdf8", icon: "◎" },
+  pronefros:     { label: "Pronefros", color: "#a78bfa", icon: "①" },
+  mesonefros:    { label: "Mesonefros", color: "#f472b6", icon: "②" },
+  metanefros:    { label: "Metanefros", color: "#34d399", icon: "③" },
+  vejiga:        { label: "Vejiga y cloaca", color: "#fbbf24", icon: "◇" },
+  genes:         { label: "Genes y factores", color: "#fb7185", icon: "✦" },
+  induccion:     { label: "Inducción génica", color: "#22d3ee", icon: "↻" }
+};
